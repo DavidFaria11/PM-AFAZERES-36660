@@ -1,1 +1,12 @@
+/* Barra de baixo com fundo branco */
+ion-tab-bar {
+  --background: #ffffff;
+  height: 64px;
+}
 
+/* Cores dos botões: cinzento quando inativo, verde quando ativo */
+ion-tab-button {
+  --color: #6b7c78;
+  --color-selected: #11645a;
+  font-size: 12px;
+}
