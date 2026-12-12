@@ -4,17 +4,17 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular/lazy';
 
-import { CalendarioPageRoutingModule } from './calendario-routing.module';
+import { HomePageRoutingModule } from './home-routing.module';
 
-import { CalendarioPage } from './calendario.page';
+import { HomePage } from './home.page';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    CalendarioPageRoutingModule
+    HomePageRoutingModule
   ],
-  declarations: [CalendarioPage]
+  declarations: [HomePage]
 })
-export class CalendarioPageModule {}
+export class HomePageModule {}

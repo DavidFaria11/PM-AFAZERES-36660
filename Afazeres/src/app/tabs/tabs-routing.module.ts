@@ -8,16 +8,16 @@ const routes: Routes = [
     component: TabsPage,
     children: [
       {
+        path: 'home',
+        loadChildren: () => import('../home/home.module').then(m => m.HomePageModule)
+      },
+      {
         path: 'projetos',
         loadChildren: () => import('../projetos/projetos.module').then(m => m.ProjetosPageModule)
       },
       {
         path: 'tarefas',
         loadChildren: () => import('../tarefas/tarefas.module').then(m => m.TarefasPageModule)
-      },
-      {
-        path: 'calendario',
-        loadChildren: () => import('../calendario/calendario.module').then(m => m.CalendarioPageModule)
       },
       {
         path: '',
@@ -28,7 +28,7 @@ const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/projetos',
     pathMatch: 'full'
   }
 ];
