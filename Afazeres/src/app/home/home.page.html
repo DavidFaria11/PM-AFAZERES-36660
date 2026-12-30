@@ -1,13 +1,40 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>Home</ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <div class="cabecalho">
+      <h1>Home</h1>
+      <p>{{ numHoje }} tarefas para hoje · {{ numAtraso }} em atraso</p>
+    </div>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Home</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <!-- Calendário -->
+  <div class="calendario">
+    <ion-datetime
+      presentation="date"
+      locale="pt-PT"
+      color="primary"
+      [firstDayOfWeek]="1"
+      [value]="diaSelecionado"
+      [highlightedDates]="diasMarcados"
+      (ionChange)="mudarDia($event)">
+    </ion-datetime>
+  </div>
+
+  <!-- Tarefas do dia escolhido -->
+  <h2 class="titulo-dia">Tarefas de {{ diaSelecionado | date: 'dd/MM/yyyy' }}</h2>
+
+  <div class="cartao" *ngFor="let t of tarefasDoDia" [class.atraso]="emAtraso(t)" (click)="abrirProjeto(t)">
+    <div class="info" [class.feita]="t.concluida">
+      <h3>{{ t.titulo }}</h3>
+      <p>{{ nomeProjeto(t.projetoId) }}</p>
+    </div>
+    <span class="badge" *ngIf="emAtraso(t)">Em atraso</span>
+    <span class="badge ok" *ngIf="t.concluida">Concluída</span>
+    <ion-icon name="chevron-forward" color="medium"></ion-icon>
+  </div>
+
+  <div class="vazio" *ngIf="tarefasDoDia.length === 0">
+    <p>Sem tarefas neste dia.</p>
+  </div>
 </ion-content>
