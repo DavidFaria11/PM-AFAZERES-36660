@@ -1,0 +1,88 @@
+.cabecalho {
+  padding: 28px 16px 16px;
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  padding: 16px 16px 4px;
+  overflow-x: auto;
+
+  ion-chip {
+    margin: 0;
+    --background: #ffffff;
+    --color: var(--ion-text-color);
+    border: 1px solid #d9e3e0;
+
+    &.ativo {
+      --background: var(--ion-text-color);
+      --color: #ffffff;
+      border-color: transparent;
+    }
+  }
+}
+
+.cartao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px 6px 12px 12px;
+  margin: 10px 16px;
+  box-shadow: 0 2px 6px rgba(18, 48, 45, 0.06);
+}
+
+.barra {
+  width: 6px;
+  align-self: stretch;
+  border-radius: 4px;
+}
+
+.info {
+  flex: 1;
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.badge {
+  background: #f6e0d8;
+  color: var(--ion-color-danger);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.vazio {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 56px;
+  }
+}
