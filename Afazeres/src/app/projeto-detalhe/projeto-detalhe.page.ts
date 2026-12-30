@@ -19,7 +19,7 @@ export class ProjetoDetalhePage {
   // modal criar/editar
   modalAberto = false;
   aEditar: Tarefa | null = null;
-  form = { titulo: '', descricao: '', dataLimite: '' };
+  form = { titulo: '', descricao: '', dataLimite: '', imagem: '' };
 
   // folha "mover tarefa"
   moverAberto = false;
@@ -30,13 +30,12 @@ export class ProjetoDetalhePage {
     private route: ActivatedRoute,
     private dados: DadosService,
     private alertCtrl: AlertController
-  ) { }
+  ) {}
 
   ngOnInit() {
     // fica "à escuta" do :id da rota
     this.route.paramMap.subscribe(params => {
       this.projetoId = Number(params.get('id'));
-      console.log('ID do projeto:', this.projetoId);
       this.atualizar();
     });
   }
@@ -59,13 +58,18 @@ export class ProjetoDetalhePage {
   // ---------- Criar / editar ----------
   abrirCriar() {
     this.aEditar = null;
-    this.form = { titulo: '', descricao: '', dataLimite: '' };
+    this.form = { titulo: '', descricao: '', dataLimite: '', imagem: '' };
     this.modalAberto = true;
   }
 
   abrirEditar(t: Tarefa) {
     this.aEditar = t;
-    this.form = { titulo: t.titulo, descricao: t.descricao, dataLimite: t.dataLimite };
+    this.form = {
+      titulo: t.titulo,
+      descricao: t.descricao,
+      dataLimite: t.dataLimite,
+      imagem: t.imagem || '',
+    };
     this.modalAberto = true;
   }
 
@@ -83,6 +87,46 @@ export class ProjetoDetalhePage {
     }
     this.fecharModal();
     this.atualizar();
+  }
+
+  // ---------- Imagem ----------
+  async escolherImagem(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const ficheiro = input.files?.[0];
+    if (!ficheiro) return;
+
+    this.form.imagem = await this.reduzirImagem(ficheiro);
+    input.value = ''; // permite escolher a mesma imagem outra vez
+  }
+
+  removerImagem() {
+    this.form.imagem = '';
+  }
+
+  // reduz a imagem para no máximo 800px e converte para JPEG (texto base64)
+  private reduzirImagem(ficheiro: File, tamanhoMax = 800): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const leitor = new FileReader();
+
+      leitor.onload = () => {
+        const img = new Image();
+
+        img.onload = () => {
+          const escala = Math.min(1, tamanhoMax / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * escala);
+          canvas.height = Math.round(img.height * escala);
+          canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.7));
+        };
+
+        img.onerror = reject;
+        img.src = leitor.result as string;
+      };
+
+      leitor.onerror = reject;
+      leitor.readAsDataURL(ficheiro);
+    });
   }
 
   // ---------- Eliminar ----------
@@ -112,6 +156,7 @@ export class ProjetoDetalhePage {
     this.eliminar(tarefa);
   }
 
+  // ---------- Mover ----------
   abrirMover(t: Tarefa) {
     this.aMover = t;
     this.destinoId = t.projetoId;

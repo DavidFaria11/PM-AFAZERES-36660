@@ -15,6 +15,7 @@
 <ion-content>
   <!-- Lista de tarefas -->
   <div class="cartao" *ngFor="let t of tarefas" [class.atraso]="emAtraso(t)" (click)="abrirEditar(t)">
+    <img *ngIf="t.imagem" [src]="t.imagem" class="miniatura" alt="" />
     <div class="info">
       <h3>{{ t.titulo }}</h3>
       <p>Limite: {{ t.dataLimite ? (t.dataLimite | date: 'dd/MM/yyyy') : 'sem data' }}</p>
@@ -63,6 +64,23 @@
 
         <label class="rotulo">Data limite</label>
         <ion-input class="campo" aria-label="Data limite" type="date" [(ngModel)]="form.dataLimite"></ion-input>
+
+        <label class="rotulo">Imagem</label>
+
+        <!-- Sem imagem: zona para escolher -->
+        <label class="zona-imagem" *ngIf="!form.imagem">
+          <input type="file" accept="image/*" hidden (change)="escolherImagem($event)" />
+          <ion-icon name="camera-outline"></ion-icon>
+          <span>Tirar foto ou escolher da galeria</span>
+        </label>
+
+        <!-- Com imagem: pré-visualização -->
+        <div class="preview" *ngIf="form.imagem">
+          <img [src]="form.imagem" alt="Imagem da tarefa" />
+          <ion-button size="small" color="danger" class="btn-remover" (click)="removerImagem()">
+            <ion-icon slot="icon-only" name="close"></ion-icon>
+          </ion-button>
+        </div>
 
         <ion-button expand="block" class="btn-guardar" (click)="guardar()">Guardar</ion-button>
         <ion-button *ngIf="aEditar" expand="block" class="btn-eliminar" (click)="eliminarAtual()">
