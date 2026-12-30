@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 import { DadosService } from '../services/dados';
 import { Projeto } from '../models/models';
@@ -19,7 +20,11 @@ export class ProjetosPage {
   aEditar: Projeto | null = null;
   form = { nome: '', categoria: 'Escola' };
 
-  constructor(private dados: DadosService, private alertCtrl: AlertController) {
+  constructor(
+    private dados: DadosService,
+    private alertCtrl: AlertController,
+    private router: Router
+  ) {
     this.categorias = this.dados.categorias;
   }
 
@@ -54,6 +59,11 @@ export class ProjetosPage {
       Outro: 'var(--ion-color-secondary)',
     };
     return cores[categoria] || 'var(--ion-color-medium)';
+  }
+
+  // ---------- Navegação ----------
+  abrirProjeto(p: Projeto) {
+    this.router.navigate(['/tabs/projetos', p.id]);
   }
 
   // ---------- Modal ----------

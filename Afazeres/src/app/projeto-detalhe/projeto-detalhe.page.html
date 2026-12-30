@@ -1,0 +1,95 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/projetos" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar color="primary">
+    <div class="cabecalho">
+      <h1>{{ projeto?.nome }}</h1>
+      <p>{{ projeto?.categoria }} · {{ tarefas.length }} tarefas</p>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Lista de tarefas -->
+  <div class="cartao" *ngFor="let t of tarefas" [class.atraso]="emAtraso(t)" (click)="abrirEditar(t)">
+    <div class="info">
+      <h3>{{ t.titulo }}</h3>
+      <p>Limite: {{ t.dataLimite ? (t.dataLimite | date: 'dd/MM/yyyy') : 'sem data' }}</p>
+    </div>
+    <span class="badge" *ngIf="emAtraso(t)">Em atraso</span>
+    <ion-button fill="clear" color="dark" (click)="abrirMover(t); $event.stopPropagation()">
+      <ion-icon slot="icon-only" name="folder-outline"></ion-icon>
+    </ion-button>
+    <ion-button fill="clear" color="dark" (click)="eliminar(t); $event.stopPropagation()">
+      <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div class="vazio" *ngIf="tarefas.length === 0">
+    <ion-icon name="checkbox-outline"></ion-icon>
+    <p>Este projeto ainda não tem tarefas.</p>
+  </div>
+
+  <!-- Botão + -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="secondary" (click)="abrirCriar()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Modal criar/editar tarefa -->
+  <ion-modal [isOpen]="modalAberto" (didDismiss)="fecharModal()">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar color="primary">
+          <ion-buttons slot="start">
+            <ion-button (click)="fecharModal()">
+              <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-title>{{ aEditar ? 'Editar tarefa' : 'Nova tarefa' }}</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <label class="rotulo">Título</label>
+        <ion-input class="campo" aria-label="Título" [(ngModel)]="form.titulo"></ion-input>
+
+        <label class="rotulo">Descrição</label>
+        <ion-textarea class="campo" aria-label="Descrição" rows="3" [(ngModel)]="form.descricao"></ion-textarea>
+
+        <label class="rotulo">Data limite</label>
+        <ion-input class="campo" aria-label="Data limite" type="date" [(ngModel)]="form.dataLimite"></ion-input>
+
+        <ion-button expand="block" class="btn-guardar" (click)="guardar()">Guardar</ion-button>
+        <ion-button *ngIf="aEditar" expand="block" class="btn-eliminar" (click)="eliminarAtual()">
+          Eliminar tarefa
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Folha "Mover tarefa" -->
+  <ion-modal [isOpen]="moverAberto" (didDismiss)="fecharMover()" [initialBreakpoint]="0.5" [breakpoints]="[0, 0.5]">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <h2 class="folha-titulo">Mover tarefa</h2>
+        <p class="folha-sub">{{ aMover?.titulo }}</p>
+
+        <ion-radio-group [(ngModel)]="destinoId">
+          <ion-item *ngFor="let p of projetos" lines="none">
+            <ion-radio [value]="p.id" labelPlacement="end" justify="start">{{ p.nome }}</ion-radio>
+          </ion-item>
+        </ion-radio-group>
+
+        <div class="botoes">
+          <ion-button expand="block" color="light" (click)="fecharMover()">Cancelar</ion-button>
+          <ion-button expand="block" (click)="mover()">Mover</ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

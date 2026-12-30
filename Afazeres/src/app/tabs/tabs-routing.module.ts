@@ -13,7 +13,16 @@ const routes: Routes = [
       },
       {
         path: 'projetos',
-        loadChildren: () => import('../projetos/projetos.module').then(m => m.ProjetosPageModule)
+        children: [
+          {
+            path: '',
+            loadChildren: () => import('../projetos/projetos.module').then(m => m.ProjetosPageModule),
+          },
+          {
+            path: ':id',
+            loadChildren: () => import('../projeto-detalhe/projeto-detalhe.module').then(m => m.ProjetoDetalhePageModule),
+          },
+        ],
       },
       {
         path: 'tarefas',
@@ -36,4 +45,4 @@ const routes: Routes = [
 @NgModule({
   imports: [RouterModule.forChild(routes)],
 })
-export class TabsPageRoutingModule {}
+export class TabsPageRoutingModule { }

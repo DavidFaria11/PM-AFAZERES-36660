@@ -17,17 +17,17 @@
   </div>
 
   <!-- Lista de projetos -->
-  <div class="cartao" *ngFor="let p of projetosFiltrados">
+  <div class="cartao" *ngFor="let p of projetosFiltrados" (click)="abrirProjeto(p)">
     <span class="barra" [style.background]="corCategoria(p.categoria)"></span>
     <div class="info">
       <h3>{{ p.nome }}</h3>
       <p>{{ p.categoria }} · {{ contarTarefas(p.id) }} tarefas</p>
     </div>
     <span class="badge" *ngIf="contarAtraso(p.id) > 0">{{ contarAtraso(p.id) }} em atraso</span>
-    <ion-button fill="clear" color="dark" (click)="abrirEditar(p)">
+    <ion-button fill="clear" color="dark" (click)="abrirEditar(p); $event.stopPropagation()">
       <ion-icon slot="icon-only" name="create-outline"></ion-icon>
     </ion-button>
-    <ion-button fill="clear" color="dark" (click)="eliminar(p)">
+    <ion-button fill="clear" color="dark" (click)="eliminar(p); $event.stopPropagation()">
       <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
     </ion-button>
   </div>

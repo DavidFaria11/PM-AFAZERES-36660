@@ -1,0 +1,119 @@
+.cabecalho {
+  padding: 0 16px 16px;
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+}
+
+.cartao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px 6px 12px 14px;
+  margin: 10px 16px;
+  box-shadow: 0 2px 6px rgba(18, 48, 45, 0.06);
+  border-left: 4px solid transparent;
+
+  &.atraso {
+    border-left-color: var(--ion-color-danger);
+  }
+}
+
+.info {
+  flex: 1;
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.badge {
+  background: #f6e0d8;
+  color: var(--ion-color-danger);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.vazio {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 56px;
+  }
+}
+
+/* ----- Modal editar ----- */
+.rotulo {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 16px 0 6px;
+}
+
+.campo {
+  --background: #ffffff;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  border: 1px solid #d9e3e0;
+  border-radius: 12px;
+}
+
+.btn-guardar {
+  margin-top: 28px;
+  --border-radius: 12px;
+}
+
+.btn-eliminar {
+  margin-top: 12px;
+  --border-radius: 12px;
+  --background: #f6e0d8;
+  --color: var(--ion-color-danger);
+  --box-shadow: none;
+}
+
+/* ----- Folha mover ----- */
+.folha-titulo {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.folha-sub {
+  margin: 2px 0 12px;
+  color: var(--ion-color-medium);
+}
+
+.botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+
+  ion-button {
+    flex: 1;
+    --border-radius: 12px;
+  }
+}
